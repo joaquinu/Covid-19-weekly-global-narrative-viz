@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>COVID-19 Weekly Global Narrative Visualization</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>COVID-19 Weekly Global Narrative Visualization</h2>
+  <div id="annotations"></div>
+  <div id="vis-container">
+    <svg id="vis" width="1100" height="640"></svg>
+    
+    <!-- Loading indicator with backdrop -->
+    <div id="loading-backdrop">
+      <div id="loading-indicator">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+      </div>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="nextBtn">Next</button>
+    <div id="explore-controls" style="display:none; margin-left:20px;">
+      <div class="control-group">
+        <label>Continent:
+          <select id="continentSelect"><option value="All">All</option></select>
+        </label>
+        <label>Time Range:
+          <select id="timePeriodSelect">
+            <option value="all">All Available Data</option>
+            <option value="last52">Last 52 Weeks</option>
+            <option value="last12">Last 12 Weeks</option>
+            <option value="2024">Year 2024</option>
+            <option value="2023">Year 2023</option>
+            <option value="2022">Year 2022</option>
+            <option value="2021">Year 2021</option>
+            <option value="2020">Year 2020</option>
+          </select>
+        </label>
+        <label>View Mode:
+          <select id="viewModeSelect">
+            <option value="absolute">Absolute Cases</option>
+            <option value="per_capita">Cases per Million</option>
+            <option value="percentage">% of World Cases</option>
+          </select>
+        </label>
+        <label>Y-Axis Scale:
+          <select id="scaleTypeSelect">
+            <option value="linear">Linear</option>
+            <option value="log">Logarithmic</option>
+            <option value="sqrt">Square Root</option>
+          </select>
+        </label>
+        <button id="resetTimeZoom" style="padding: 4px 8px; font-size: 12px;">Reset All Zoom</button>
+      </div>
+      <div class="control-group" style="justify-content: center; text-align: center;">
+        <label style="text-align: center; width: 100%;">Navigation:
+          <span id="breadcrumbDisplay" style="color: #666; font-style: italic; display: block; margin-top: 5px;">
+            Click continent lines to drill down to countries
+          </span>
+        </label>
+        <button id="resetViewBtn" onclick="drillUpToAll()" style="display:none; margin-left: 10px;">
+          ← Back to All Continents
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="tools.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
